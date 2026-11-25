@@ -1,4 +1,6 @@
-from engine import hand_value
+from engine import hand_value, build_shoe
+
+#hand_value function tests
 
 def test_soft_17():
     total, soft = hand_value(['A', '6'])
@@ -39,3 +41,25 @@ def test_soft_two_aces():
     total, soft = hand_value(['A', 'A', '9'])
     assert total == 21
     assert soft is True
+
+#build_shoe function tests
+
+def test_has_52_cards():
+    shoe = build_shoe(1)
+    assert len(shoe) == 52
+
+def test_has_312_cards():
+    shoe = build_shoe(6)
+    assert len(shoe) == 312
+
+def test_has_24_aces():
+    shoe = build_shoe(6)
+    assert shoe.count('A') == 24
+
+def test_has_96_ten_value_cards():
+    shoe = build_shoe(6)
+    assert shoe.count('10') + shoe.count('J') + shoe.count('Q') + shoe.count('K') == 96
+
+def test_has_48_face_cards():
+    shoe = build_shoe(4)
+    assert shoe.count('J') + shoe.count('Q') + shoe.count('K') == 48

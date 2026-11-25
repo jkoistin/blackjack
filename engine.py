@@ -1,3 +1,4 @@
+import random
 
 CARD_VALUES = {
     '2': 2,
@@ -28,3 +29,8 @@ def hand_value(cards):
         soft = True
             
     return total, soft
+
+def build_shoe(num_decks):
+    shoe = list(CARD_VALUES) * 4 * num_decks 
+    random.shuffle(shoe)  
+    return shoe
