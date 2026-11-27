@@ -34,3 +34,8 @@ def build_shoe(num_decks):
     shoe = list(CARD_VALUES) * 4 * num_decks 
     random.shuffle(shoe)  
     return shoe
+
+def hit(shoe, hand):
+    card = shoe.pop(-1)
+    hand.append(card)
+    return card

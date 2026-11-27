@@ -1,4 +1,4 @@
-from engine import hand_value, build_shoe
+from engine import hand_value, build_shoe, hit
 
 #hand_value function tests
 
@@ -63,3 +63,23 @@ def test_has_96_ten_value_cards():
 def test_has_48_face_cards():
     shoe = build_shoe(4)
     assert shoe.count('J') + shoe.count('Q') + shoe.count('K') == 48
+
+#hit function tests
+def test_hit_add_card():
+    shoe = ['5', 'K', 'A']
+    hand = ['7']
+    hit(shoe, hand)
+    assert len(hand) == 2
+
+def test_shoe_removing_card():
+    shoe = ['5', 'K', 'A']
+    hand = ['7']
+    hit(shoe, hand)
+    assert len(shoe) == 2
+
+def test_hit_draw_top_card_and_return_last():
+    shoe = ['5', 'K', 'A']
+    hand = ['7']
+    card = hit(shoe, hand)
+    assert card == 'A'
+    assert hand[-1] == 'A'
