@@ -39,3 +39,9 @@ def hit(shoe, hand):
     card = shoe.pop(-1)
     hand.append(card)
     return card
+
+def dealer_play(shoe, hand, hit_soft_17=False):
+    total, soft = hand_value(hand)
+    while total < 17 or (total == 17 and hit_soft_17 and soft):
+        hit(shoe, hand)
+        total, soft = hand_value(hand)

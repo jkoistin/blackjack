@@ -1,4 +1,4 @@
-from engine import hand_value, build_shoe, hit
+from engine import hand_value, build_shoe, hit, dealer_play
 
 #hand_value function tests
 
@@ -83,3 +83,54 @@ def test_hit_draw_top_card_and_return_last():
     card = hit(shoe, hand)
     assert card == 'A'
     assert hand[-1] == 'A'
+
+#dealer_play function tests
+
+def test_dealer_stands_on_hard_17():
+    hand = ['10', '7']
+    shoe = ['9', '2']
+    dealer_play(shoe, hand)
+    assert hand == ['10', '7']
+    assert shoe == ['9', '2']
+
+def test_dealer_hits_on_hard_15():
+    hand = ['10', '5']
+    shoe = ['9', '2']
+    dealer_play(shoe, hand)
+    assert hand == ['10', '5', '2']
+    assert shoe == ['9']
+
+def test_dealer_hits_on_hard_16():
+    hand = ['10', '6']
+    shoe = ['K']
+    dealer_play(shoe, hand)
+    assert hand == ['10', '6', 'K']
+    assert shoe == []
+
+def test_dealer_hits_on_hard_9():
+    hand = ['5', '4']
+    shoe = ['K', '3', '2']
+    dealer_play(shoe, hand)
+    assert hand == ['5', '4', '2', '3', 'K']
+    assert shoe == []
+
+def test_dealer_stands_on_soft_17_with_ace():
+    hand = ['A', '6']
+    shoe = ['5']
+    dealer_play(shoe, hand)
+    assert hand == ['A', '6']
+    assert shoe == ['5']
+
+def test_dealer_hits_on_soft_17_with_ace():
+    hand = ['A', '6']
+    shoe = ['9', '7', '5']
+    dealer_play(shoe, hand, hit_soft_17=True)
+    assert hand == ['A', '6', '5', '7']
+    assert shoe == ['9']
+
+def test_dealer_stands_on_hard_17_with_rule():
+    hand = ['10', '7']
+    shoe = ['5']
+    dealer_play(shoe, hand, hit_soft_17=True)
+    assert hand == ['10', '7']
+    assert shoe == ['5']
