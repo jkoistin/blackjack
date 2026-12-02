@@ -1,20 +1,21 @@
 import random
 
 CARD_VALUES = {
-    '2': 2,
-    '3': 3,
-    '4': 4,
-    '5': 5,
-    '6': 6,
-    '7': 7,
-    '8': 8,
-    '9': 9,
-    '10': 10,
-    'J': 10,
-    'Q': 10,
-    'K': 10,
-    'A': 1
+    "2": 2,
+    "3": 3,
+    "4": 4,
+    "5": 5,
+    "6": 6,
+    "7": 7,
+    "8": 8,
+    "9": 9,
+    "10": 10,
+    "J": 10,
+    "Q": 10,
+    "K": 10,
+    "A": 1,
 }
+
 
 def hand_value(cards):
     total = 0
@@ -24,24 +25,32 @@ def hand_value(cards):
         value = CARD_VALUES[card]
         total += value
 
-    if 'A' in cards and total + 10 <= 21:
+    if "A" in cards and total + 10 <= 21:
         total += 10
         soft = True
-            
+
     return total, soft
 
+
 def build_shoe(num_decks):
-    shoe = list(CARD_VALUES) * 4 * num_decks 
-    random.shuffle(shoe)  
+    shoe = list(CARD_VALUES) * 4 * num_decks
+    random.shuffle(shoe)
     return shoe
+
 
 def hit(shoe, hand):
     card = shoe.pop(-1)
     hand.append(card)
     return card
 
+
 def dealer_play(shoe, hand, hit_soft_17=False):
     total, soft = hand_value(hand)
     while total < 17 or (total == 17 and hit_soft_17 and soft):
         hit(shoe, hand)
         total, soft = hand_value(hand)
+
+
+def is_blackjack(hand):
+    total, _ = hand_value(hand)
+    return len(hand) == 2 and total == 21
