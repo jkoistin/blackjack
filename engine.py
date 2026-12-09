@@ -54,3 +54,32 @@ def dealer_play(shoe, hand, hit_soft_17=False):
 def is_blackjack(hand):
     total, _ = hand_value(hand)
     return len(hand) == 2 and total == 21
+
+def settle_winner(player_hand, dealer_hand):
+    player_total, _ = hand_value(player_hand)
+    dealer_total, _ = hand_value(dealer_hand)
+    player_bj = is_blackjack(player_hand)
+    dealer_bj = is_blackjack(dealer_hand)
+
+    if player_bj and not dealer_bj: 
+        return 1.5
+
+    if player_bj and dealer_bj: 
+        return 0
+    
+    if dealer_bj: 
+        return -1
+
+    if player_total > 21: 
+        return -1
+
+    if dealer_total > 21: 
+        return 1
+
+    if player_total > dealer_total: 
+        return 1
+
+    if dealer_total > player_total: 
+        return -1
+
+    return 0
