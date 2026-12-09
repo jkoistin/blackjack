@@ -83,3 +83,14 @@ def settle_winner(player_hand, dealer_hand):
         return -1
 
     return 0
+
+def deal_cards(shoe):
+
+    player_hand = []
+    dealer_hand = []
+
+    for _ in range(2):
+        hit(shoe, player_hand)
+        hit(shoe, dealer_hand)
+
+    return player_hand, dealer_hand

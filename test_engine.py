@@ -1,4 +1,4 @@
-from engine import hand_value, build_shoe, hit, dealer_play, is_blackjack, settle_winner
+from engine import hand_value, build_shoe, hit, dealer_play, is_blackjack, settle_winner, deal_cards
 
 # hand_value function tests
 
@@ -193,7 +193,7 @@ def test_is_blackjack_with_aces():
 # settle_winner function tests
 
 
-def test_both_blackjack():
+def test_both_blackjack():  
     player_hand = ["A", "K"]
     dealer_hand = ["A", "Q"]
     assert settle_winner(player_hand, dealer_hand) == 0
@@ -245,3 +245,11 @@ def test_equal():
     player_hand = ["10", "K"]
     dealer_hand = ["Q", "J"]
     assert settle_winner(player_hand, dealer_hand) == 0
+
+#deal_cards function test
+
+def test_both_have_two_cards():
+    shoe = ['9', '10', 'K', '7', 'A', '2']
+    player_hand, dealer_hand = deal_cards(shoe)
+    assert player_hand == ['2', '7']
+    assert dealer_hand == ['A', 'K']
