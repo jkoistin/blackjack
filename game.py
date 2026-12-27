@@ -1,4 +1,4 @@
-from engine import hand_value, build_shoe, hit, dealer_play, is_blackjack, settle_winner, deal_cards
+from engine import hand_value, build_shoe, hit, dealer_play, is_blackjack, settle_winner, deal_cards, CARDS_PER_DECK
 
 def result_message(result):
     if result == 1.5:
@@ -10,8 +10,17 @@ def result_message(result):
     else:
         return "Dealer wins!"
 
-def play_round():
-    shoe = build_shoe(6)
+def ask_play_again():
+    while True:
+        again = input("Play another round? (y/n) ").strip().lower()
+        if again == 'y':
+            return True
+        elif again == 'n':
+            return False
+        else:
+            print("You need to choose y or n to continue")
+
+def play_round(shoe):
     player_hand, dealer_hand = deal_cards(shoe)
     total, _ = hand_value(player_hand)
     print(f"Player's hand: {player_hand} Total: {total}")
@@ -44,5 +53,15 @@ def play_round():
     print(result_message(result))
 
 if __name__ == "__main__":
-    play_round()
+    num_decks = 6
+    num_cards = num_decks * CARDS_PER_DECK
+    cut_point_cards = num_cards * 0.25
+    shoe = build_shoe(num_decks)
+    while True:
+        if len(shoe) < cut_point_cards:
+            print("Reshuffling...")
+            shoe = build_shoe(num_decks)
+        play_round(shoe)
+        if not ask_play_again():
+            break
 

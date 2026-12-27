@@ -16,6 +16,7 @@ CARD_VALUES = {
     "A": 1,
 }
 
+CARDS_PER_DECK = 52
 
 def hand_value(cards):
     total = 0
